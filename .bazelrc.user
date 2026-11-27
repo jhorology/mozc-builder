@@ -1,5 +1,9 @@
 startup --max_idle_secs=1
 
+# workaround for GNU ld.bfd (binutils 2.47) segfault with --start-lib/--end-lib
+build:linux_env --features=-supports_start_end_lib
+build:linux_env --host_features=-supports_start_end_lib
+
 # workaround for QTBUG-145239 on M1-3 Mac
 build:macos_env --cxxopt="-Wno-error=implicit-function-declaration"
 build:macos_env --host_cxxopt="-Wno-error=implicit-function-declaration"

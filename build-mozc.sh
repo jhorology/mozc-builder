@@ -570,7 +570,7 @@ linux_mozc() {
 
   # disable ccache
   CC=/usr/bin/gcc \
-    CXX=/uer/bim/g++ \
+    CXX=/usr/bin/g++ \
     bazelisk build package \
     --config oss_linux --config release_build
   log "bazel task finished successfully"
