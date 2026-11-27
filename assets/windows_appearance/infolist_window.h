@@ -48,7 +48,8 @@ class InfolistWindow : public ATL::CWindowImpl<InfolistWindow, ATL::CWindow,
   MESSAGE_HANDLER(WM_TIMER, OnTimer)
   END_MSG_MAP()
 
-  InfolistWindow();
+  // Does not take ownership of |text_renderer|, which must outlive this window.
+  explicit InfolistWindow(TextRenderer* text_renderer);
   InfolistWindow(const InfolistWindow&) = delete;
   InfolistWindow& operator=(const InfolistWindow&) = delete;
   ~InfolistWindow();
@@ -83,7 +84,7 @@ class InfolistWindow : public ATL::CWindowImpl<InfolistWindow, ATL::CWindow,
   client::SendCommandInterface* send_command_interface_;
   std::unique_ptr<commands::CandidateWindow> candidate_window_;
   uint32_t dpi_;
-  std::unique_ptr<TextRenderer> text_renderer_;
+  TextRenderer* text_renderer_;  // Not owned.
   std::unique_ptr<RendererStyle> style_;
   bool metrics_changed_;
   bool visible_;

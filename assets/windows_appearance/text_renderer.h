@@ -74,7 +74,8 @@ class TextRenderer {
   TextRenderer& operator=(TextRenderer&&) = default;
   virtual ~TextRenderer() = default;
 
-  // Returns an instance of TextRenderer.
+  // Returns an instance of TextRenderer, or nullptr if Direct2D or DirectWrite
+  // cannot be initialized.
   static std::unique_ptr<TextRenderer> Create(uint32_t dpi);
 
   // Updates font cache.

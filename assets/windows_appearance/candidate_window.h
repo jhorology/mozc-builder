@@ -53,7 +53,8 @@ class CandidateWindow : public ATL::CWindowImpl<CandidateWindow, ATL::CWindow,
   MESSAGE_HANDLER(WM_PRINTCLIENT, OnPrintClient)
   END_MSG_MAP()
 
-  CandidateWindow();
+  // Does not take ownership of |text_renderer|, which must outlive this window.
+  explicit CandidateWindow(TextRenderer* text_renderer);
   CandidateWindow(const CandidateWindow&) = delete;
   CandidateWindow& operator=(const CandidateWindow&) = delete;
   ~CandidateWindow();
@@ -108,7 +109,7 @@ class CandidateWindow : public ATL::CWindowImpl<CandidateWindow, ATL::CWindow,
   std::unique_ptr<TableLayout> table_layout_;
   RendererStyle style_;
   uint32_t dpi_;
-  std::unique_ptr<TextRenderer> text_renderer_;
+  TextRenderer* text_renderer_;  // Not owned.
   int indicator_width_;
   bool metrics_changed_;
   bool mouse_moving_;
